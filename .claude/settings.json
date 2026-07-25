@@ -1,0 +1,20 @@
+{
+  "enabledPlugins": {
+    "expo@claude-plugins-official": true
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // .tool_input.notebook_path // empty'); echo \"$f\" | grep -qE '\\.(js|jsx|ts|tsx|json)$' || exit 0; cd \"${CLAUDE_PROJECT_DIR:-.}\" && npx prettier --write \"$f\" >/dev/null 2>&1; echo \"$f\" | grep -qE '\\.(js|jsx|ts|tsx)$' && npx eslint --fix \"$f\" >/dev/null 2>&1; exit 0",
+            "timeout": 30,
+            "statusMessage": "Formatting and linting edited file"
+          }
+        ]
+      }
+    ]
+  }
+}
