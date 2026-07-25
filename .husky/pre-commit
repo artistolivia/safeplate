@@ -1,1 +1,2 @@
+./scripts/scrub-check.sh
 npx lint-staged

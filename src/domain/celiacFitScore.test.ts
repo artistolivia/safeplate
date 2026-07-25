@@ -6,8 +6,15 @@ import {
   FIT_SCORE_MAX,
   MAX_UNCONFIRMED_SCORE,
   sortByFitScore,
+  trustRank,
 } from './celiacFitScore';
-import type { GoogleReviewData, Place } from '@/types';
+import type {
+  FoodQualityConcernLevel,
+  GfKitchenStatus,
+  GoogleReviewData,
+  Place,
+  ResearchSignal,
+} from '@/types';
 
 const NOW = '2027-04-02';
 
@@ -96,6 +103,41 @@ describe('MAX_UNCONFIRMED_SCORE — the core trust invariant', () => {
     // confirmedTrust contribution (8) on its own — the exception never lets
     // an unconfirmed place out-earn a real confirmation.
     expect(result.breakdown.confirmedTrust).toBe(28);
+  });
+
+  it('never ranks an unconfirmed place above a confirmed one, even at the unconfirmed ceiling', () => {
+    const maxedOutUnconfirmed = place({
+      name: 'A Maxed Unconfirmed',
+      research: {
+        gfKitchenStatus: 'dedicated_menu',
+        signal: 'promising',
+        summary: '',
+        gfOptions: [],
+        kitchenNotes: null,
+        reviewFindings: [{ finding: 'great', tone: 'positive' }],
+        questionsToAsk: [],
+        sourceLabel: 'test',
+      },
+      menuDepth: { confirmedSafeItems: 99, hasDedicatedMenu: true },
+      googleReviews: {
+        rating: 5,
+        reviewCount: 100000,
+        foodQualityConcern: 'none',
+      },
+    });
+    const barelyConfirmed = place({
+      name: 'Z Barely Confirmed',
+      confirmations: [{ userId: 'u1', date: NOW }],
+    });
+
+    expect(computeCeliacFitScore(maxedOutUnconfirmed, NOW).score).toBeGreaterThan(
+      computeCeliacFitScore(barelyConfirmed, NOW).score,
+    );
+
+    // Names are adversarial on purpose ('A' before 'Z') so an alphabetical
+    // tiebreak can't fake a pass.
+    const sorted = sortByFitScore([maxedOutUnconfirmed, barelyConfirmed], NOW);
+    expect(sorted[0].name).toBe('Z Barely Confirmed');
   });
 });
 
@@ -382,7 +424,7 @@ describe('sortByFitScore', () => {
     foodQualityConcern: 'none',
   };
 
-  it('orders places by score descending', () => {
+  it('orders places by trust rank first: a confirmed place outranks an unconfirmed one regardless of score', () => {
     const strong = place({
       id: 'strong',
       name: 'Strong',
@@ -401,6 +443,38 @@ describe('sortByFitScore', () => {
 
     const sorted = sortByFitScore([weak, strong, middling], NOW);
     expect(sorted.map((p) => p.id)).toEqual(['strong', 'middling', 'weak']);
+  });
+
+  it('orders places by score only within the same trust tier', () => {
+    const highScorer = place({
+      id: 'high',
+      name: 'High Scorer',
+      confirmations: [{ userId: 'u-1', date: '2027-03-01' }],
+      research: {
+        gfKitchenStatus: 'dedicated_menu',
+        signal: 'promising',
+        summary: '',
+        gfOptions: [],
+        kitchenNotes: null,
+        reviewFindings: [{ finding: 'great', tone: 'positive' }],
+        questionsToAsk: [],
+        sourceLabel: 'test',
+      },
+      menuDepth: { confirmedSafeItems: 99, hasDedicatedMenu: true },
+      googleReviews: highRatingData,
+    });
+    const lowScorer = place({
+      id: 'low',
+      name: 'Low Scorer',
+      confirmations: [{ userId: 'u-1', date: '2027-03-01' }],
+    });
+
+    // Both are a single, recent, non-corroborated confirmation — same trust
+    // tier — so score is the only thing that can separate them here.
+    expect(trustRank(highScorer, NOW)).toBe(trustRank(lowScorer, NOW));
+
+    const sorted = sortByFitScore([lowScorer, highScorer], NOW);
+    expect(sorted.map((p) => p.id)).toEqual(['high', 'low']);
   });
 
   it('pins avoid places below every other place, even ones that also score 0', () => {
@@ -428,5 +502,65 @@ describe('sortByFitScore', () => {
     const input = [p1, p2];
     sortByFitScore(input, NOW);
     expect(input).toEqual([p1, p2]);
+  });
+});
+
+describe('trustRank — exhaustive sweep of research/review inputs', () => {
+  const KITCHEN_STATUSES: GfKitchenStatus[] = [
+    'dedicated_menu',
+    'marked_items',
+    'some_options',
+    'none_found',
+    'unclear',
+  ];
+  const SIGNALS: ResearchSignal[] = ['promising', 'proceed-with-caution', 'risky', 'unknown'];
+  const FOOD_LEVELS: FoodQualityConcernLevel[] = ['none', 'some', 'frequent'];
+  const RATINGS = [2.5, 3.5, 4.2, 4.8, 5.0];
+  const REVIEW_COUNTS = [0, 5, 50, 300, 5000];
+
+  const confirmedBaseline = place({
+    id: 'confirmed-baseline',
+    name: 'Confirmed Baseline',
+    confirmations: [{ userId: 'u-1', date: '2027-03-01' }],
+  });
+
+  it('never lets any combination of kitchen status, signal, food-quality concern, rating, and review count rank or band an unconfirmed place at or above a confirmed one (~1,500 cases)', () => {
+    let cases = 0;
+
+    for (const gfKitchenStatus of KITCHEN_STATUSES) {
+      for (const signal of SIGNALS) {
+        for (const foodQualityConcern of FOOD_LEVELS) {
+          for (const rating of RATINGS) {
+            for (const reviewCount of REVIEW_COUNTS) {
+              cases += 1;
+
+              const unconfirmed = place({
+                id: 'unconfirmed-variant',
+                name: 'Unconfirmed Variant',
+                research: {
+                  gfKitchenStatus,
+                  signal,
+                  summary: '',
+                  gfOptions: [],
+                  kitchenNotes: null,
+                  reviewFindings: [{ finding: 'great', tone: 'positive' }],
+                  questionsToAsk: [],
+                  sourceLabel: 'test',
+                },
+                menuDepth: { confirmedSafeItems: 99, hasDedicatedMenu: true },
+                googleReviews: { rating, reviewCount, foodQualityConcern },
+              });
+
+              expect(trustRank(unconfirmed, NOW)).toBeLessThan(trustRank(confirmedBaseline, NOW));
+              expect(computeCeliacFitScore(unconfirmed, NOW).band).not.toBe('strong');
+            }
+          }
+        }
+      }
+    }
+
+    // Pinned to a literal count (not recomputed from the arrays above) so
+    // trimming the sweep's coverage can't silently pass unnoticed.
+    expect(cases).toBe(1500);
   });
 });

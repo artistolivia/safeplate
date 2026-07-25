@@ -310,18 +310,41 @@ export function computeCeliacFitScore(
   return { score, band: bandFor(score, status), breakdown };
 }
 
-/** Sort key for landing-page ordering: score descending, with `avoid` places
- * pinned below every other place regardless of score (both can score 0, but
- * "a reaction was reported" must never blend in with "nothing confirmed
- * yet") and ties broken alphabetically for a stable, predictable order. */
+/**
+ * Trust rank — the PRIMARY sort key, above fit score.
+ *
+ * The fit score summarises *evidence*, and 30 of its 100 points measure
+ * general restaurant quality with nothing celiac-specific about it. Sorting
+ * by score alone let an unconfirmed place outrank a celiac-confirmed one —
+ * the exact inversion MAX_UNCONFIRMED_SCORE was meant to prevent, escaping
+ * through ordering instead of banding. Ranking by tier first makes
+ * confirmation lexicographically dominant: score is only ever consulted
+ * *within* a tier, so no reweighting can invert it.
+ */
+export type TrustRank = 0 | 1 | 2 | 3 | 4;
+
+export function trustRank(place: Place, asOfIso: string): TrustRank {
+  const status = computeStatus(place, asOfIso);
+  if (status === 'avoid') return 0;
+  if (status === 'unknown') return 1;
+  if (status === 'stale') return 2;
+  return isCommunityVerified(place, asOfIso) ? 4 : 3;
+}
+
+/** Sort key for landing-page ordering: trust tier first (see `trustRank`),
+ * fit score descending only within a tier, ties broken alphabetically for a
+ * stable, predictable order. `avoid` places land last by construction —
+ * `trustRank` gives them tier 0 — so no separate special case is needed. */
 export function sortByFitScore(places: Place[], asOfIso: string): Place[] {
-  const withKeys = places.map((place) => {
-    const result = computeCeliacFitScore(place, asOfIso);
-    return { place, sortValue: result.band === 'avoid' ? -1 : result.score };
-  });
+  const withKeys = places.map((place) => ({
+    place,
+    rank: trustRank(place, asOfIso),
+    score: computeCeliacFitScore(place, asOfIso).score,
+  }));
 
   withKeys.sort((a, b) => {
-    if (b.sortValue !== a.sortValue) return b.sortValue - a.sortValue;
+    if (b.rank !== a.rank) return b.rank - a.rank;
+    if (b.score !== a.score) return b.score - a.score;
     return a.place.name.localeCompare(b.place.name);
   });
 
