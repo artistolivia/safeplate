@@ -1,6 +1,6 @@
 import type { MenuRequest } from '@/types';
 
-/** Matches "Still on the wishlist" in demand-report-verified-mockup.html, plus a
+/** Matches "Still on the wishlist" in docs/mockups/demand-report-verified-mockup.html, plus a
  * couple of requests for other places so the place-detail screen has content. */
 export const MENU_REQUESTS: MenuRequest[] = [
   { id: 'mr-1', placeId: 'luna-ramen', text: 'Gluten-free gyoza', upvotes: 22, tag: 'menu' },

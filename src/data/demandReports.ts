@@ -2,7 +2,7 @@ import type { DemandReport } from '@/types';
 
 /**
  * Two demand-report samples for the restaurant role, transcribed from
- * demand-report-mockup.html (pre-verification, June 2026) and
+ * docs/mockups/demand-report-mockup.html (pre-verification, June 2026) and
  * demand-report-verified-mockup.html (post-verification, March 2027) — the
  * PRD's own "before/after" of the restaurant loop (§8) working as intended.
  */

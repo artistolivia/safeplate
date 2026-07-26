@@ -1,5 +1,5 @@
 /**
- * Palette lifted from demand-report-mockup.html / demand-report-verified-mockup.html
+ * Palette lifted from docs/mockups/demand-report-mockup.html / demand-report-verified-mockup.html
  * so the native app and the report mockups read as one visual system.
  */
 export const colors = {

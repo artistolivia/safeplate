@@ -48,7 +48,7 @@ if [ "$FILES_ONLY" -eq 1 ]; then
   echo "== git history: SKIPPED (--files-only) =="
 else
   echo "== git history: commit identities =="
-  bad=$(git log --format='%ae%n%ce' 2>/dev/null | sort -u | grep -v 'users\.noreply\.github\.com' || true)
+  bad=$(git log --format='%ae%n%ce' 2>/dev/null | sort -u | grep -vE '@users\.noreply\.github\.com$|^noreply@github\.com$' || true)
   if [ -n "$bad" ]; then
     echo "  LEAK  non-noreply address in history:"
     git log --format='        %h  %an <%ae>  |  %cn <%ce>'

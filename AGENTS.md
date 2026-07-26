@@ -22,8 +22,7 @@ See `README.md` for architecture, scripts, and testing conventions.
 - `npx prettier --write .` — format directly
 - `npm run typecheck` — `tsc --noEmit` (`strict: true` in `tsconfig.json`)
 - `npm test` / `npm run test:watch` / `npm run test:coverage` — Jest via `jest-expo` +
-  `@testing-library/react-native` (v14, using the `test-renderer` package, not the
-  deprecated `react-test-renderer`)
+  `@testing-library/react-native` (v14)
 - `npx expo-doctor` — Expo project health check
 
 Pre-commit: Husky runs `npx lint-staged` (`.lintstagedrc.json`), which formats and

@@ -9,7 +9,7 @@ interface MenuDepthListProps {
 }
 
 /** Confirmed-safe menu items with when each was added/piloted — "depth is what
- * turns a safe stop into a favorite" (demand-report-verified-mockup.html). */
+ * turns a safe stop into a favorite" (docs/mockups/demand-report-verified-mockup.html). */
 export function MenuDepthList({ items }: MenuDepthListProps) {
   return (
     <View>

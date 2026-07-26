@@ -14,6 +14,21 @@ import { computeStatus, isCommunityVerified } from './status';
  * substitutes for `PlaceStatus` (domain/status.ts), which stays the only
  * thing that decides whether a place renders as safe.
  *
+ * Two separate, separately-tested guarantees keep evidence from masquerading
+ * as confirmation, one for ORDERING and one for the SCORE ITSELF:
+ *
+ *   - Ordering: `trustRank` (below) sorts every list by confirmation tier
+ *     BEFORE it ever looks at score, so no amount of research or reviews can
+ *     outrank a real celiac confirmation in a landing-page listing. This is
+ *     the guarantee that failed before `trustRank` existed — `sortByFitScore`
+ *     ordered by raw score alone, so a high-scoring unconfirmed place could
+ *     outrank a barely-confirmed one even though the "strong" band itself was
+ *     unreachable.
+ *   - Banding: within a tier, `MAX_UNCONFIRMED_SCORE` caps what an
+ *     unconfirmed place's score can reach, below the "strong" band threshold
+ *     (see `BAND_THRESHOLDS.STRONG`) — enforced as a tested invariant, not
+ *     just a comment.
+ *
  * Six components, each capped, summing to 100:
  *
  * 1. Confirmed trust — 0–40 points (the dominant weight, on purpose)
