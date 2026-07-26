@@ -26,7 +26,7 @@ interface DemandReportScreenProps {
 }
 
 /**
- * Renders demand-report-mockup.html (verified === false) and
+ * Renders docs/mockups/demand-report-mockup.html (verified === false) and
  * demand-report-verified-mockup.html (verified === true) as native screens —
  * same content, same story, native layout.
  */

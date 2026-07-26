@@ -1,5 +1,5 @@
 /**
- * Core domain types for SafePlate, derived from PRD-gf-map.md §5 (Core concepts)
+ * Core domain types for SafePlate, derived from docs/PRD-gf-map.md §5 (Core concepts)
  * and Appendix A (Circle & role permission matrix).
  */
 
@@ -186,7 +186,7 @@ export interface Circle {
   activity: ActivityItem[];
 }
 
-/** Demand report — mirrors demand-report-mockup.html / demand-report-verified-mockup.html.
+/** Demand report — mirrors docs/mockups/demand-report-mockup.html / demand-report-verified-mockup.html.
  * `verified` selects which optional sections render, matching the two shipped mockups:
  * a pre-verification report (self-reported, unconverted demand) and a post-verification
  * report (community-verified, demand converting into visits). */

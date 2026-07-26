@@ -1,7 +1,7 @@
 import type { Wish } from '@/types';
 
 /**
- * "The party math — why one diner is never one cover" (demand-report-mockup.html).
+ * "The party math — why one diner is never one cover" (docs/mockups/demand-report-mockup.html).
  * A wish carries party size because one celiac vetoes for the whole table.
  */
 export interface PartyMathResult {

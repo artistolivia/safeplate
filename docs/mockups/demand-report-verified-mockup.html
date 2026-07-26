@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafePlate · Monthly Demand Report · Luna Ramen · March 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1F2A24; --muted:#5C665F; --paper:#FBF9F4; --field:#EFF1E9;
+    --yolk:#D98E22; --verdant:#2E6B4F; --rust:#B4552D; --line:#D9DBCF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:16px}
+  body{background:var(--paper);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;padding:2.5rem 1.25rem 4rem}
+  .report{max-width:52.5rem;margin:0 auto}
+  .mono{font-family:'IBM Plex Mono',monospace}
+
+  /* masthead */
+  .masthead{border-bottom:2px solid var(--ink);padding-bottom:1.1rem}
+  .masthead-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+  .wordmark{font-weight:800;font-size:1.05rem}
+  .wordmark span{color:var(--verdant)}
+  .period{font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .report-title{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;letter-spacing:-.015em;margin-top:.9rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+  .verified-chip{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--verdant);border-radius:999px;padding:.3rem .7rem;transform:translateY(-.2rem)}
+  .report-sub{margin-top:.35rem;color:var(--muted);font-size:.95rem}
+  .privacy-line{margin-top:.85rem;font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--muted);display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:.1rem .55rem;background:#fff;white-space:nowrap}
+  .chip.k{border-color:var(--verdant);color:var(--verdant)}
+
+  /* signature equation — now in verdant: demand converted */
+  .party-math{border-bottom:1px solid var(--line);padding:1.9rem 0 1.7rem}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.9rem}
+  .equation{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace}
+  .term{display:flex;flex-direction:column;gap:.2rem}
+  .term .figure{font-size:clamp(1.9rem,5.5vw,3rem);font-weight:600;line-height:1}
+  .term .figure.em{color:var(--verdant)}
+  .term .label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .op{font-size:clamp(1.3rem,3.5vw,1.9rem);color:var(--muted);transform:translateY(-.35rem)}
+  .equation-note{margin-top:1rem;font-size:.85rem;color:var(--muted);max-width:40rem}
+  .equation-note strong{color:var(--ink);font-weight:600}
+
+  /* crossover chart */
+  .stack{padding:1.9rem 0;border-bottom:1px solid var(--line)}
+  .section-title{font-size:1.02rem;font-weight:800;letter-spacing:-.01em;margin-bottom:.9rem}
+  .section-lede{font-size:.9rem;color:var(--muted);max-width:42rem;margin:-.3rem 0 1.1rem}
+  .legend{display:flex;gap:1.2rem;font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--muted);margin-bottom:.7rem}
+  .legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.35rem;vertical-align:-1px}
+  .legend .lw i{background:var(--yolk)}
+  .legend .lv i{background:var(--verdant)}
+  .duo-bars{display:flex;align-items:flex-end;gap:.9rem;height:9.5rem}
+  .duo{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem;text-align:center}
+  .duo .pair{display:flex;align-items:flex-end;justify-content:center;gap:.25rem;height:100%}
+  .duo .pair span{display:flex;flex-direction:column;justify-content:flex-end;gap:.25rem;width:46%}
+  .duo b{font-family:'IBM Plex Mono',monospace;font-size:.66rem;font-weight:500;color:var(--muted)}
+  .duo i{display:block;border-radius:3px 3px 0 0}
+  .duo .w i{background:var(--yolk);opacity:.55}
+  .duo .v i{background:var(--verdant)}
+  .duo u{text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:.66rem;color:var(--muted);letter-spacing:.05em}
+  .chart-note{margin-top:.9rem;font-size:.85rem;color:var(--muted);max-width:42rem}
+  .chart-note strong{color:var(--verdant)}
+</style>
+</head>
+<body>
+<main class="report">
+
+  <!-- ================= MASTHEAD ================= -->
+  <header class="masthead">
+    <div class="masthead-row">
+      <div class="wordmark">SAFE<span>PLATE</span> · FOR RESTAURANTS</div>
+      <div class="period">Monthly demand report — March 2027</div>
+    </div>
+    <h1 class="report-title">Luna Ramen, Elmwood District <span class="verified-chip">Community-verified</span></h1>
+    <p class="report-sub">Nine months ago, 41 parties a month were wishing from your doorstep. This is what converting them looks like.</p>
+    <div class="privacy-line">
+      <span class="chip">Metro: 690 active diners</span>
+      <span class="chip k">Every count on this page aggregates ≥ 5 people (k ≥ 5)</span>
+      <span class="chip">No individual diner data is ever shown</span>
+    </div>
+  </header>
+
+  <!-- ================= SIGNATURE: PARTY MATH, CONVERTED ================= -->
+  <section class="party-math" aria-label="Demand summary">
+    <div class="eyebrow">The party math — same equation, new verb</div>
+    <div class="equation" role="img" aria-label="87 parties seated times an average of 3.4 seats equals about 296 covers, roughly $6,500 at your $22 average ticket">
+      <div class="term"><span class="figure em">87</span><span class="label">parties logged a<br>safe visit here</span></div>
+      <div class="op">×</div>
+      <div class="term"><span class="figure">3.4</span><span class="label">avg seats<br>per party</span></div>
+      <div class="op">≈</div>
+      <div class="term"><span class="figure em">296</span><span class="label">covers seated,<br>not wished</span></div>
+      <div class="op">≈</div>
+      <div class="term"><span class="figure">$6.5K</span><span class="label">at your $22<br>avg ticket · est.</span></div>
+    </div>
+    <p class="equation-note">In the June 2026 report this line read <strong>41 parties wishing</strong>. These are only diners who <strong>logged</strong> their visit in SafePlate — the true count of covers you're serving from this audience is higher.</p>
+  </section>
+
+  <!-- ================= CROSSOVER ================= -->
+  <section class="stack" aria-label="Wishes converting to visits">
+    <h2 class="section-title">Wishes became visits</h2>
+    <div class="legend"><span class="lw"><i></i>Wishing parties</span><span class="lv"><i></i>Parties logging safe visits</span></div>
+    <div class="duo-bars" role="img" aria-label="Grouped bar chart, October to March. Wishing parties fall from 24 to 11 while visiting parties rise from 31 to 87.">
+      <div class="duo"><div class="pair"><span class="w"><b>24</b><i style="height:28%"></i></span><span class="v"><b>31</b><i style="height:36%"></i></span></div><u>Oct</u></div>
+      <div class="duo"><div class="pair"><span class="w"><b>19</b><i style="height:22%"></i></span><span class="v"><b>44</b><i style="height:51%"></i></span></div><u>Nov</u></div>
+      <div class="duo"><div class="pair"><span class="w"><b>16</b><i style="height:18%"></i></span><span class="v"><b>58</b><i style="height:67%"></i></span></div><u>Dec</u></div>
+      <div class="duo"><div class="pair"><span class="w"><b>14</b><i style="height:16%"></i></span><span class="v"><b>61</b><i style="height:70%"></i></span></div><u>Jan</u></div>
+      <div class="duo"><div class="pair"><span class="w"><b>12</b><i style="height:14%"></i></span><span class="v"><b>73</b><i style="height:84%"></i></span></div><u>Feb</u></div>
+      <div class="duo"><div class="pair"><span class="w"><b>11</b><i style="height:13%"></i></span><span class="v"><b>87</b><i style="height:100%"></i></span></div><u>Mar</u></div>
+    </div>
+    <p class="chart-note">Wishes peaked at 41 in June 2026, the month before you claimed your profile. <strong>Falling wishes are the healthy signal</strong> — unmet demand is draining into your dining room. The 11 parties still wishing are mostly asking for items you don't serve yet (see below).</p>
+  </section>
+
+  <!-- ================= SAFETY RECORD ================= -->
+  <section class="stack" aria-label="Your safety record">
+    <h2 class="section-title">Your safety record — and its clock</h2>
+    <div class="record">
+      <div class="record-cell"><span class="record-k">Status held since</span><span class="record-v">14 Sep 2026</span></div>
+      <div class="record-cell"><span class="record-k">Independent celiac confirmations</span><span class="record-v mono">3 <em>· latest 22 Feb 2027</em></span></div>
+      <div class="record-cell"><span class="record-k">Logged visits since verification</span><span class="record-v mono">312</span></div>
+      <div class="record-cell"><span class="record-k">Reactions reported</span><span class="record-v good mono">0</span></div>
+    </div>
+    <div class="clock">
+      <span class="clock-badge mono">Freshness</span>
+      <p>Verification ages by design — kitchens change. Your oldest confirmation expires <strong>14 Jun 2027</strong>; status holds while at least two stay current. A re-answered questionnaire after any equipment or staffing change keeps diners confirming. Outcomes above are diner-reported, not a guarantee — the clock is what keeps them meaningful.</p>
+    </div>
+  </section>
+
+  <!-- ================= MENU DEPTH ================= -->
+  <section class="stack" aria-label="Menu depth">
+    <h2 class="section-title">Menu depth: 6 confirmed-safe items — deepest in the metro</h2>
+    <p class="section-lede">In June 2026 the count was zero, and "more than one safe thing to order" was your fourth-ranked request. Depth is what turns a safe stop into a favorite.</p>
+    <ul class="menu">
+      <li><span class="menu-item">Shoyu ramen · rice noodles, tamari broth</span><span class="menu-meta mono">pilot Aug '26 → kept</span></li>
+      <li><span class="menu-item">Spicy miso ramen · rice noodles</span><span class="menu-meta mono">added Nov '26</span></li>
+      <li><span class="menu-item">Chicken paitan · rice noodles</span><span class="menu-meta mono">added Nov '26</span></li>
+      <li><span class="menu-item">Rice-paper vegetable rolls</span><span class="menu-meta mono">added Jan '27</span></li>
+      <li><span class="menu-item">Cucumber sunomono</span><span class="menu-meta mono">added Jan '27</span></li>
+      <li><span class="menu-item">Sticky rice with braised pork</span><span class="menu-meta mono">added Jan '27</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= CIRCLE EFFECT ================= -->
+  <section class="stack" aria-label="Circles and group plans">
+    <h2 class="section-title">The table effect</h2>
+    <div class="bench">
+      <div class="bench-cell"><span class="bench-fig mono">34</span><span class="bench-label">circles have Luna Ramen on a saved list <em>(+9 this quarter)</em></span></div>
+      <div class="bench-cell"><span class="bench-fig mono">19</span><span class="bench-label">group dining plans included you in March</span></div>
+      <div class="bench-cell"><span class="bench-fig mono">14</span><span class="bench-label">of those parties were mixed — most seats at the table weren't gluten-free</span></div>
+    </div>
+    <p class="bench-note">This is the party math working for you now: the one diner who used to veto you is bringing everyone else. When friends and family plan a group meal in SafePlate, <strong>you are now an answer</strong> instead of a filtered-out result.</p>
+  </section>
+
+  <!-- ================= STILL ON THE WISHLIST ================= -->
+  <section class="stack" aria-label="Remaining requests">
+    <h2 class="section-title">Still on the wishlist</h2>
+    <ol class="req">
+      <li><span class="votes">22</span><span class="ask">Gluten-free gyoza</span><span class="tag">menu</span></li>
+      <li><span class="votes">9</span><span class="ask">A gluten-free dessert</span><span class="tag">menu</span></li>
+      <li><span class="votes">6</span><span class="ask">Smaller kids' portion of the shoyu</span><span class="tag">depth</span></li>
+    </ol>
+    <div class="ai-teaser">
+      <span class="ai-badge mono">AI · advisory</span>
+      <p><strong>Pilot suggestion:</strong> gyoza is your last high-volume gap and the main thing the remaining 11 wishing parties mention. A rice-wrapper pilot would reach 22 requesters plus every circle that saved you. Advisory only — your kitchen, your call.</p>
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <section class="stack" aria-label="Your year on SafePlate">
+    <h2 class="section-title">Your year on SafePlate</h2>
+    <ol class="timeline">
+      <li><span class="tl-date mono">Jul '26</span><span class="tl-what">Claimed profile, completed all 12 self-reported fields</span></li>
+      <li><span class="tl-date mono">Aug '26</span><span class="tl-what">Piloted rice-noodle shoyu with 41 wishing parties → kept</span></li>
+      <li><span class="tl-date mono">Sep '26</span><span class="tl-what">Community-verified after 3 independent celiac confirmations</span></li>
+      <li><span class="tl-date mono">Nov '26</span><span class="tl-what">Added two ramen variants; dedicated GF prep shelf noted, diners re-confirmed</span></li>
+      <li><span class="tl-date mono">Mar '27</span><span class="tl-what">Metro leader in confirmed menu depth; 87 safe-visit parties this month</span></li>
+    </ol>
+  </section>
+
+  <!-- ================= OWNER SUMMARY ================= -->
+  <section class="stack" aria-label="Forwardable summary">
+    <div class="owner-box">
+      <div class="owner-head"><span class="ai-badge mono">Drafted by SafePlate AI</span><span class="owner-hint">from the aggregates above — edit before forwarding</span></div>
+      <p>"Since verification in September, monthly safe-visit parties grew from 31 to 87 — roughly 296 covers in March, with zero reactions reported across 312 logged visits. Two-thirds of our SafePlate group bookings are mixed parties, so the gluten-free seat is bringing three others with it. One meaningful gap remains: gyoza, requested 22 times. A rice-wrapper pilot would test it with an audience that has already asked."</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="foot">
+    <p class="foot-pledge">SafePlate never sells placement, ranking, or safety status. Your verification was earned from diners and is maintained by them — it cannot be bought, and it will expire if it isn't kept fresh. Every figure on this page aggregates at least five people.</p>
+    <p class="foot-meta mono">Report LR-2027-03 · Generated 1 Apr 2027 · Elmwood metro · safeplate.example/restaurants</p>
+  </footer>
+
+</main>
+<style>
+  .record{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  @media(max-width:44rem){.record{grid-template-columns:1fr 1fr}}
+  .record-cell{display:flex;flex-direction:column;gap:.3rem;border-top:2px solid var(--verdant);padding-top:.6rem}
+  .record-k{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .record-v{font-size:1.05rem;font-weight:600}
+  .record-v em{font-style:normal;font-size:.72rem;color:var(--muted);font-weight:400}
+  .record-v.good{color:var(--verdant)}
+  .clock{margin-top:1.1rem;border:1px dashed var(--rust);border-radius:8px;padding:.9rem 1.1rem;display:flex;gap:.9rem;align-items:flex-start;flex-wrap:wrap;background:#FDF6F0}
+  .clock-badge{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);border:1px solid var(--rust);border-radius:999px;padding:.15rem .55rem;white-space:nowrap}
+  .clock p{font-size:.87rem;flex:1;min-width:14rem}
+  .clock strong{color:var(--rust)}
+
+  .menu{list-style:none;columns:2;column-gap:2rem}
+  @media(max-width:44rem){.menu{columns:1}}
+  .menu li{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:.55rem 0;border-bottom:1px dashed var(--line);break-inside:avoid}
+  .menu-item{font-size:.92rem}
+  .menu-meta{font-size:.68rem;color:var(--verdant);white-space:nowrap}
+
+  .bench{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  @media(max-width:44rem){.bench{grid-template-columns:1fr}}
+  .bench-cell{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem}
+  .bench-fig{font-size:1.9rem;font-weight:600;line-height:1}
+  .bench-label{font-size:.82rem;color:var(--muted);line-height:1.45}
+  .bench-label em{font-style:normal;color:var(--verdant)}
+  .bench-note{margin-top:1rem;font-size:.9rem;max-width:42rem}
+  .bench-note strong{color:var(--verdant)}
+
+  .req{list-style:none}
+  .req li{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:baseline;padding:.65rem 0;border-bottom:1px dashed var(--line)}
+  .req li:last-child{border-bottom:none}
+  .req .votes{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:1.05rem;min-width:2.2rem;color:var(--yolk)}
+  .req .ask{font-size:.95rem}
+  .req .tag{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:.08rem .5rem;color:var(--muted);white-space:nowrap}
+  .ai-teaser{margin-top:1.1rem;border:1px dashed var(--yolk);border-radius:8px;padding:.9rem 1.1rem;display:flex;gap:.9rem;align-items:flex-start;flex-wrap:wrap;background:#FFF9EE}
+  .ai-badge{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);border:1px solid var(--rust);border-radius:999px;padding:.15rem .55rem;white-space:nowrap}
+  .ai-teaser p{font-size:.87rem;flex:1;min-width:14rem}
+
+  .timeline{list-style:none;display:flex;flex-direction:column;gap:0}
+  .timeline li{display:grid;grid-template-columns:5.2rem 1fr;gap:1rem;padding:.55rem 0 .55rem 1.1rem;position:relative;border-left:2px solid var(--line)}
+  .timeline li::before{content:"";position:absolute;left:-5px;top:1.05rem;width:8px;height:8px;border-radius:50%;background:var(--verdant)}
+  .timeline li:first-child{border-left-color:transparent;border-image:linear-gradient(to bottom,transparent 0 1rem,var(--line) 1rem) 1}
+  .tl-date{font-size:.72rem;color:var(--muted);letter-spacing:.05em;padding-top:.2rem}
+  .tl-what{font-size:.9rem}
+
+  .owner-box{border:1px solid var(--line);border-left:4px solid var(--verdant);border-radius:8px;background:#fff;padding:1.1rem 1.25rem}
+  .owner-head{display:flex;gap:.8rem;align-items:center;margin-bottom:.6rem;flex-wrap:wrap}
+  .owner-hint{font-size:.78rem;color:var(--muted)}
+  .owner-box p{font-size:.95rem;line-height:1.6}
+
+  .foot{padding:1.7rem 0 0}
+  .foot-pledge{font-size:.85rem;max-width:44rem;font-weight:500}
+  .foot-meta{margin-top:.8rem;font-size:.7rem;color:var(--muted);letter-spacing:.04em}
+
+  @media print{body{padding:0;background:#fff}}
+</style>
+</body>
+</html>

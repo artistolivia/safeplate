@@ -1,7 +1,7 @@
 # SafePlate (frontend prototype)
 
 A React Native + Expo (SDK 54) front end for **SafePlate** — the gluten-free dining app
-described in `PRD-gf-map.md`. This is a Search-Mode-only, mock-data UI: no backend, no AI
+described in [`docs/PRD-gf-map.md`](docs/PRD-gf-map.md). This is a Search-Mode-only, mock-data UI: no backend, no AI
 calls, no auth. It exists to make the PRD's data model, trust tiers, and restaurant demand
 loop tangible as a real, navigable app.
 
@@ -11,9 +11,11 @@ loop tangible as a real, navigable app.
   Maya Chen (celiac), Sam Okafor (ally), Devon Park (restaurant — GM of Luna Ramen).
   Navigation itself is role-aware: restaurants get a Dashboard tab instead of Map/Circle,
   matching PRD Appendix A's permission matrix exactly.
-- **Two demand-report mockups**, transcribed from `demand-report-mockup.html` (pre-verification,
-  June 2026) and `demand-report-verified-mockup.html` (post-verification, March 2027), rendered
-  as native screens under the restaurant Dashboard.
+- **Two demand-report mockups**, transcribed from
+  [`docs/mockups/demand-report-mockup.html`](docs/mockups/demand-report-mockup.html)
+  (pre-verification, June 2026) and
+  [`docs/mockups/demand-report-verified-mockup.html`](docs/mockups/demand-report-verified-mockup.html)
+  (post-verification, March 2027), rendered as native screens under the restaurant Dashboard.
 - **76 places**: 70 real NYC restaurants (50 from NYC Restaurant Week Summer 2026 + 20 from a
   curated GF guide — see `data/nycRestaurantWeekData.js` / `nycGlutenFreeData.js`), each with a
   real street address, a Google Maps link, a pre-confirmation GF research summary (menu +
@@ -23,18 +25,22 @@ loop tangible as a real, navigable app.
   combination in the PRD (unknown, verified, community-verified, stale, avoid). The landing
   page groups all of it by neighborhood area, with search, a GF-kitchen quick filter, and a
   cuisine filter (50+ raw cuisine strings bucketed into ~20 browsable categories — see
-  `domain/placeFilters.ts`'s `deriveCuisineCategory`), and sorts each area's places by celiac
-  fit score (below), best first.
+  `domain/placeFilters.ts`'s `deriveCuisineCategory`), and sorts each area's places by trust
+  tier first, celiac fit score (below) only as a tiebreak within a tier — see `trustRank` /
+  `sortByFitScore` in `domain/celiacFitScore.ts`.
 - **A celiac fit score** (`domain/celiacFitScore.ts`) — a documented 0–100 rubric across six
   components (confirmed trust, GF kitchen signal, GF review sentiment, confirmed menu depth,
   Google rating credibility-weighted by review count, and a food-quality-concern read), shown
   on every place card and broken down in full on the place detail screen. It is evidence, not
-  a verdict: confirmed trust (the same computed status shown everywhere else) is capped so
-  that the other five components _combined_ — plus one narrow exception below — can never reach
-  the "strong" band without a real celiac confirmation — `MAX_UNCONFIRMED_SCORE` encodes that as
-  a tested invariant, not just a comment — so no amount of promising research or a great Google
-  rating can out-score a real celiac confirmation, and a reaction report forces the whole score
-  to 0 regardless of anything else. Two components read a place's dedicated-GF-kitchen status
+  a verdict, and two separate, separately-tested guarantees keep it that way: `trustRank` sorts
+  every list by confirmation tier before it ever looks at score, so no amount of research or
+  reviews can outrank a real celiac confirmation in _ordering_; and within a tier, confirmed
+  trust (the same computed status shown everywhere else) is capped so that the other five
+  components _combined_ — plus one narrow exception below — can never reach the "strong" _band_
+  without a real celiac confirmation — `MAX_UNCONFIRMED_SCORE` encodes that as a tested
+  invariant, not just a comment. A reaction report forces the whole score to 0 and the trust
+  rank to its lowest tier, regardless of anything else. Two components read a place's
+  dedicated-GF-kitchen status
   (`menuDepth.hasDedicatedMenu`) as a structural fact rather than a subjective safety claim: menu
   depth scores full marks outright (its whole menu is GF by definition, so "how many items are
   available" isn't really in question), and confirmed trust grants a small amount of trust
@@ -70,10 +76,6 @@ src/
   theme/          colors, spacing, typography (lifted from the report mockups' CSS)
   types/          the PRD §5 data model as TypeScript types
   test-utils/     test-only helpers (provider wrapper, expo-router mock)
-archive/          dead code, kept for reference instead of deleted outright — see
-                  archive/ARCHIVE_LOG.md for what's there and why. Excluded from
-                  tsconfig/eslint since its files' relative imports no longer resolve
-                  once moved out of src/.
 ```
 
 Screens read data straight from the `data/` modules and route through `domain/` for anything
